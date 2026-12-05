@@ -105,3 +105,10 @@ vtf serve --dataset samples/demo_suite --port 8000
 ```bash
 pytest -v
 ```
+
+---
+
+## Team NitroKnight (Innodata AI Hackathon — Challenge 02)
+- **Team Leader:** Anish Karak
+- **Team Members:** Akash Ghosh, Kanishk Das
+- **Artifacts:** [Pitch Deck (PPTX)](docs/NitroKnight_Visual_Task_Factory_Submission.pptx) | [Pitch Deck (PDF)](docs/NitroKnight_Visual_Task_Factory_Submission.pdf) | [Demo Video (MP4)](docs/NitroKnight_Visual_Task_Factory_Demo.mp4)

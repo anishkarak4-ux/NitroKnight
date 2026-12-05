@@ -8,8 +8,9 @@ Make a copy of the Google Slides template, replace the placeholder text with eac
 ---
 
 ## Slide 1 — Title Slide
-- **Team Name:** `NitroKnight` *(or your registered Hack2skill team name)*
-- **Team Leader Name:** `Anish Karak` *(add your 2 teammates' names if desired)*
+- **Team Name:** `NitroKnight`
+- **Team Leader:** `Anish Karak`
+- **Team Members:** `Akash Ghosh`, `Kanishk Das` *(3 Members)*
 - **Problem Statement:** `Challenge 02 — Visual Task Factory`
 
 ---
@@ -95,4 +96,6 @@ Make a copy of the Google Slides template, replace the placeholder text with eac
 ---
 
 ## Slide 11 — Thank You
-- Add team contact info, GitHub link (`https://github.com/anishkarak4-ux/NitroKnight`), and demo video link.
+- **Team NitroKnight:** Anish Karak, Akash Ghosh, Kanishk Das
+- **GitHub Repository:** `https://github.com/anishkarak4-ux/NitroKnight`
+- **Demo Video:** [NitroKnight_Visual_Task_Factory_Demo.mp4](file:///c:/Users/KIIT/Desktop/NitroKnight/docs/NitroKnight_Visual_Task_Factory_Demo.mp4)
