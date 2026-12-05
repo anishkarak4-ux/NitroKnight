@@ -536,6 +536,7 @@ async function generateLive() {
 }
 
 async function runBaselineEval() {
+  if (!confirm('Re-run offline baselines only? This overwrites the current Benchmark Results table for this dataset.')) return;
   await fetch('/api/evaluate', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({models: ['blind_prior','pixel_heuristic','oracle']}) });
   await loadTasks(STATE.selected?.task_id);
 }

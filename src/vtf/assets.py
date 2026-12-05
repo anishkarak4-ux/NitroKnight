@@ -297,7 +297,13 @@ def _draw_family_breakdown_chart(summary: BenchmarkSummary, out_path: Path) -> N
                 ax.text(b.get_x() + b.get_width() / 2, v + 1.5, lbl, ha="center", va="bottom", fontsize=6.4, fontweight="bold")
         ax.set_ylim(0, 118)
         ax.set_ylabel("Accuracy (%)")
-        ax.set_title("Where Multimodal Models Succeed vs Struggle (*429 = free-tier API quota cap)", fontsize=12.0, fontweight="bold", pad=46)
+        has_429 = any(v > 0 for v in err_counts.values())
+        title = (
+            "Where Multimodal Models Succeed vs Struggle (*429 = free-tier API quota cap)"
+            if has_429
+            else "Where Multimodal Models Succeed vs Struggle Across 5 Visual Families"
+        )
+        ax.set_title(title, fontsize=12.0, fontweight="bold", pad=46)
         ax.set_xticks(x)
         ax.set_xticklabels(fam_labels, fontsize=9.8)
         ax.yaxis.grid(True, linestyle="--", alpha=0.6, zorder=0)

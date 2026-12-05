@@ -21,7 +21,7 @@ Keep the video fast-paced, visual, and focused on **live proof** (repeatability 
 
 ## 2:30 – 3:45 | 7-Model Benchmark & Failure Breakdown
 - Click **Full HTML Report ↗** (`/report`) and inspect the **Per-Model Evaluation Responses** card in Studio UI 2.0:
-  - Contrast the 4-tier capability ladder: `blind_llm_mistral_latest` (**0.0%**) < local `qwen2.5vl:3b` (**56.7%**) < `gemini-3.5-flash-lite` (**83.3%**) < `gemini-3.5-flash` (**95.5% attempted**, `21/22`).
+  - Contrast the 0-error 4-tier capability ladder: `blind_llm_mistral_latest` (**0.0%**) < local `qwen2.5vl:3b` (**56.7%**) < `gemini-3.5-flash-lite` (**83.3%**) < `gemini-3.5-flash` (**96.7%**, `29/30`).
   - Point out how **all 3 VLMs failed `logic_circuits_hard_s294_cf`** (`D` / `C` / `B` vs `E`), plus our `scan_tilt` vs `low_contrast_jpeg` perturbation sweep (`70% -> 60%`).
 
 ## 3:45 – 4:00 | Wrap-up

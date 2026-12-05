@@ -18,7 +18,7 @@
     "blind_llm_mistral_latest": 0.0,
     "qwen2.5vl:3b": 0.5667,
     "gemini-3.5-flash-lite": 0.8333,
-    "gemini-3.5-flash": 0.7,
+    "gemini-3.5-flash": 0.9667,
     "oracle_spec_verifier": 1.0
   },
   "attempted_accuracy": {
@@ -27,7 +27,7 @@
     "blind_llm_mistral_latest": 0.0,
     "qwen2.5vl:3b": 0.5667,
     "gemini-3.5-flash-lite": 0.8333,
-    "gemini-3.5-flash": 0.9545,
+    "gemini-3.5-flash": 0.9667,
     "oracle_spec_verifier": 1.0
   },
   "attempted_counts": {
@@ -36,7 +36,7 @@
     "blind_llm_mistral_latest": "0/30",
     "qwen2.5vl:3b": "17/30",
     "gemini-3.5-flash-lite": "25/30",
-    "gemini-3.5-flash": "21/22",
+    "gemini-3.5-flash": "29/30",
     "oracle_spec_verifier": "30/30"
   },
   "wilson_ci_95": {
@@ -61,8 +61,8 @@
       0.9266
     ],
     "gemini-3.5-flash": [
-      0.782,
-      0.9919
+      0.8333,
+      0.9941
     ],
     "oracle_spec_verifier": [
       0.8865,
@@ -106,11 +106,11 @@
       "structured_docs": 1.0
     },
     "gemini-3.5-flash": {
-      "blueprints_gauges": 0.0,
+      "blueprints_gauges": 1.0,
       "charts": 1.0,
       "logic_circuits": 0.8333,
       "spatial_inventory": 1.0,
-      "structured_docs": 0.6667
+      "structured_docs": 1.0
     },
     "oracle_spec_verifier": {
       "blueprints_gauges": 1.0,
@@ -147,9 +147,9 @@
       "medium": 0.7
     },
     "gemini-3.5-flash": {
-      "easy": 0.8,
-      "hard": 0.5,
-      "medium": 0.8
+      "easy": 1.0,
+      "hard": 0.9,
+      "medium": 1.0
     },
     "oracle_spec_verifier": {
       "easy": 1.0,
@@ -244,9 +244,9 @@
       "unlabeled_bar_gap_comparison": 1.0
     },
     "gemini-3.5-flash": {
-      "analog_needle_reading": 0.0,
-      "blueprint_area_sum": 0.0,
-      "blueprint_door_hops": 0.0,
+      "analog_needle_reading": 1.0,
+      "blueprint_area_sum": 1.0,
+      "blueprint_door_hops": 1.0,
       "checkbox_filtered_sum": 1.0,
       "circuit_fault_sensitivity": 0.5,
       "circuit_signal_tracing": 1.0,
@@ -254,7 +254,7 @@
       "constrained_shortest_path": 1.0,
       "extrema_min": 1.0,
       "filtered_count": 1.0,
-      "hallucination_abstention": 0.0,
+      "hallucination_abstention": 1.0,
       "series_difference": 1.0,
       "spatial_neighbor_lookup": 1.0,
       "table_cell_lookup": 1.0,
@@ -284,7 +284,7 @@
     "blind_llm_mistral_latest": 0.0,
     "qwen2.5vl:3b": 0.4667,
     "gemini-3.5-flash-lite": 0.7333,
-    "gemini-3.5-flash": 0.6667,
+    "gemini-3.5-flash": 0.9333,
     "oracle_spec_verifier": 1.0
   },
   "hallucination_rate": {
@@ -333,9 +333,8 @@
       "correct": 25
     },
     "gemini-3.5-flash": {
-      "api_quota_error": 8,
       "circuit_dag_reasoning": 1,
-      "correct": 21
+      "correct": 29
     },
     "oracle_spec_verifier": {
       "correct": 30
@@ -2754,113 +2753,113 @@
       "task_id": "structured_docs_hard_s387",
       "model_name": "gemini-3.5-flash",
       "provider": "gemini",
-      "raw_response": "",
-      "extracted_answer": "",
+      "raw_response": "```json\n{\"answer\": \"(CANNOT_DETERMINE)\", \"reason\": \"The Unit Price cell for SKU-518 is covered by a redaction bar displaying REDACTED.\"}\n```",
+      "extracted_answer": "(CANNOT_DETERMINE)",
       "expected_answer": "CANNOT_DETERMINE",
-      "correct": false,
-      "score": 0.0,
-      "error_category": "api_error",
-      "latency_ms": 78554.7,
+      "correct": true,
+      "score": 1.0,
+      "error_category": null,
+      "latency_ms": 4071.5,
       "used_image": true,
-      "notes": "Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+      "notes": ""
     },
     {
       "task_id": "structured_docs_hard_s387_cf",
       "model_name": "gemini-3.5-flash",
       "provider": "gemini",
-      "raw_response": "",
-      "extracted_answer": "",
+      "raw_response": "```json\n{\"answer\": 38, \"reason\": \"The Unit Price cell for SKU-518 is fully readable and shows $38.\"}\n```",
+      "extracted_answer": "38",
       "expected_answer": "38",
-      "correct": false,
-      "score": 0.0,
-      "error_category": "api_error",
-      "latency_ms": 78691.7,
+      "correct": true,
+      "score": 1.0,
+      "error_category": null,
+      "latency_ms": 4845.4,
       "used_image": true,
-      "notes": "Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+      "notes": ""
     },
     {
       "task_id": "blueprints_gauges_easy_s418",
       "model_name": "gemini-3.5-flash",
       "provider": "gemini",
-      "raw_response": "",
-      "extracted_answer": "",
+      "raw_response": "```json\n{\"answer\": 47, \"reason\": \"Server is 5m x 7m (35 sq m) and Study is 3m x 4m (12 sq m), making a combined area of 47 sq m.\"}\n```",
+      "extracted_answer": "47",
       "expected_answer": "47",
-      "correct": false,
-      "score": 0.0,
-      "error_category": "api_error",
-      "latency_ms": 78445.9,
+      "correct": true,
+      "score": 1.0,
+      "error_category": null,
+      "latency_ms": 4006.5,
       "used_image": true,
-      "notes": "Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+      "notes": ""
     },
     {
       "task_id": "blueprints_gauges_easy_s418_cf",
       "model_name": "gemini-3.5-flash",
       "provider": "gemini",
-      "raw_response": "",
-      "extracted_answer": "",
+      "raw_response": "```json\n{\"answer\": 55, \"reason\": \"Server is 5m x 7m (35 sq m) and Study is 5m x 4m (20 sq m), giving a combined area of 35 + 20 = 55 sq m.\"}\n```",
+      "extracted_answer": "55",
       "expected_answer": "55",
-      "correct": false,
-      "score": 0.0,
-      "error_category": "api_error",
-      "latency_ms": 78353.7,
+      "correct": true,
+      "score": 1.0,
+      "error_category": null,
+      "latency_ms": 5323.0,
       "used_image": true,
-      "notes": "Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+      "notes": ""
     },
     {
       "task_id": "blueprints_gauges_medium_s449",
       "model_name": "gemini-3.5-flash",
       "provider": "gemini",
-      "raw_response": "",
-      "extracted_answer": "",
+      "raw_response": "```json\n{\"answer\": 5, \"reason\": \"The only connected path from Lobby to Study is Lobby -> Kitchen -> Server -> Storage -> Lab -> Study, which requires crossing 5 open doorways.\"}\n```",
+      "extracted_answer": "5",
       "expected_answer": "5",
-      "correct": false,
-      "score": 0.0,
-      "error_category": "api_error",
-      "latency_ms": 78275.2,
+      "correct": true,
+      "score": 1.0,
+      "error_category": null,
+      "latency_ms": 7433.3,
       "used_image": true,
-      "notes": "Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+      "notes": ""
     },
     {
       "task_id": "blueprints_gauges_medium_s449_cf",
       "model_name": "gemini-3.5-flash",
       "provider": "gemini",
-      "raw_response": "",
-      "extracted_answer": "",
+      "raw_response": "```json\n{\"answer\": 3, \"reason\": \"Path goes from Lobby -> Kitchen (1) -> Lab (2) -> Study (3), as the wall directly between Lobby and Study has no doorway.\"}\n```",
+      "extracted_answer": "3",
       "expected_answer": "3",
-      "correct": false,
-      "score": 0.0,
-      "error_category": "api_error",
-      "latency_ms": 78263.5,
+      "correct": true,
+      "score": 1.0,
+      "error_category": null,
+      "latency_ms": 8298.9,
       "used_image": true,
-      "notes": "Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+      "notes": ""
     },
     {
       "task_id": "blueprints_gauges_hard_s480",
       "model_name": "gemini-3.5-flash",
       "provider": "gemini",
-      "raw_response": "",
-      "extracted_answer": "",
+      "raw_response": "```json\n{\"answer\": 80, \"reason\": \"The red needle on the Pressure (PSI) gauge points directly at the major tick mark labeled 80.\"}\n```",
+      "extracted_answer": "80",
       "expected_answer": "80",
-      "correct": false,
-      "score": 0.0,
-      "error_category": "api_error",
-      "latency_ms": 78117.3,
+      "correct": true,
+      "score": 1.0,
+      "error_category": null,
+      "latency_ms": 6247.3,
       "used_image": true,
-      "notes": "Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+      "notes": ""
     },
     {
       "task_id": "blueprints_gauges_hard_s480_cf",
       "model_name": "gemini-3.5-flash",
       "provider": "gemini",
-      "raw_response": "",
-      "extracted_answer": "",
+      "raw_response": "```json\n{\"answer\": 50, \"reason\": \"The red needle on the Pressure (PSI) gauge points straight up to the top tick mark located exactly halfway between 40 and 60, which corresponds to 50.\"}\n```",
+      "extracted_answer": "50",
       "expected_answer": "50",
-      "correct": false,
-      "score": 0.0,
-      "error_category": "api_error",
-      "latency_ms": 79121.6,
+      "correct": true,
+      "score": 1.0,
+      "error_category": null,
+      "latency_ms": 5862.5,
       "used_image": true,
-      "notes": "Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+      "notes": ""
     },
     {
       "task_id": "charts_easy_s46",
@@ -4062,37 +4061,37 @@
       "base_task_id": "structured_docs_hard_s387",
       "twin_task_id": "structured_docs_hard_s387_cf",
       "model_name": "gemini-3.5-flash",
-      "base_correct": false,
-      "twin_correct": false,
-      "prediction_changed": false,
-      "consistently_visual": false
+      "base_correct": true,
+      "twin_correct": true,
+      "prediction_changed": true,
+      "consistently_visual": true
     },
     {
       "base_task_id": "blueprints_gauges_easy_s418",
       "twin_task_id": "blueprints_gauges_easy_s418_cf",
       "model_name": "gemini-3.5-flash",
-      "base_correct": false,
-      "twin_correct": false,
-      "prediction_changed": false,
-      "consistently_visual": false
+      "base_correct": true,
+      "twin_correct": true,
+      "prediction_changed": true,
+      "consistently_visual": true
     },
     {
       "base_task_id": "blueprints_gauges_medium_s449",
       "twin_task_id": "blueprints_gauges_medium_s449_cf",
       "model_name": "gemini-3.5-flash",
-      "base_correct": false,
-      "twin_correct": false,
-      "prediction_changed": false,
-      "consistently_visual": false
+      "base_correct": true,
+      "twin_correct": true,
+      "prediction_changed": true,
+      "consistently_visual": true
     },
     {
       "base_task_id": "blueprints_gauges_hard_s480",
       "twin_task_id": "blueprints_gauges_hard_s480_cf",
       "model_name": "gemini-3.5-flash",
-      "base_correct": false,
-      "twin_correct": false,
-      "prediction_changed": false,
-      "consistently_visual": false
+      "base_correct": true,
+      "twin_correct": true,
+      "prediction_changed": true,
+      "consistently_visual": true
     },
     {
       "base_task_id": "charts_easy_s46",

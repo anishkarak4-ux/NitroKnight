@@ -197,7 +197,7 @@ def build_submission_deck(out_path: Path = OUT_PPTX) -> Path:
     )
     _add_card(s2, 0.45, 2.85, 2.9, 2.2, "5 Families + Perturbations", "Charts, Spatial/Occlusion, 5-Pin Circuits/DAGs, Redacted Docs & Floorplans/Gauges (+ Scan-Tilt & Noise tests).", CARD_BLUE, BLUE)
     _add_card(s2, 3.55, 2.85, 2.9, 2.2, "5-Gate + Blind LLM + Scale", "Verifies bounds, overlap, grounding, solver parity, Ollama Mistral blind audit (0%) & 150/150 scale zero collisions.", CARD_GREEN, TEAL)
-    _add_card(s2, 6.65, 2.85, 2.9, 2.2, "4-Tier VLM + Abstention Eval", "Benchmarks Mistral (0%) -> Qwen2.5-VL 3B (56.7%) -> Flash-Lite (83.3%) -> Flash (95.5% att.) + Wilson 95% CI.", CARD_BLUE, BLUE)
+    _add_card(s2, 6.65, 2.85, 2.9, 2.2, "4-Tier VLM + Abstention Eval", "0-error 30/30 runs: Mistral (0%) -> Qwen2.5-VL 3B (56.7%) -> Flash-Lite (83.3%) -> Flash (96.7%) + Wilson CI.", CARD_BLUE, BLUE)
 
     # Slide 3 — Opportunity & USP
     s3 = prs.slides.add_slide(blank)
@@ -209,7 +209,7 @@ def build_submission_deck(out_path: Path = OUT_PPTX) -> Path:
             ("Problem With Existing Benchmarks", "Static datasets (VQA v2, ChartQA, CLEVR) suffer from memorization, text-only priors, clean-only bias, and guessing on redacted docs."),
             ("Zero Diffusion Hallucination", "Programmatic Matplotlib/Pillow synthesis + bbox-aware scan/noise perturbations keep ground truth exact under degradation."),
             ("Counterfactual Twins + Redacted Abstention", "Every task emits an answer-flipping twin (*_cf) plus black-redacted audits expecting CANNOT_DETERMINE (0% VLM hallucination)."),
-            ("Empirical 4-Tier Capability Ladder", "Blind regex (10.0%) & Ollama Mistral (0.0%) < Qwen2.5-VL 3B (56.7%) < Flash-Lite (83.3%) < Flash (95.5% attempted, 21/22) < Oracle (100%)."),
+            ("Empirical 4-Tier Capability Ladder", "Blind regex (10.0%) & Ollama Mistral (0.0%) < Qwen2.5-VL 3B (56.7%) < Flash-Lite (83.3%) < Flash (96.7%, 29/30) < Oracle (100%)."),
         ],
         font_pt=10.6,
     )
@@ -243,7 +243,7 @@ def build_submission_deck(out_path: Path = OUT_PPTX) -> Path:
             ("End-to-End Flow", "Seeded Spec -> Render/Perturb + Manifest -> Solver -> 5-Gate Validator -> Twins -> VLM Eval -> MD/JSON/HTML + Wilson CI."),
             ("Blind Audits & Open-Weights VLM", "Mistral-7B blind LLM scores 0.0%; local Qwen2.5-VL 3B hits 56.7% (100% Charts & Abstention, but 33% Circuits & Blueprints)."),
             ("Gemini 3.5 Flash-Lite (30/30, 0 Errors)", "83.3% overall (73.3% CF, 0% hallucination): 100% Charts/Spatial/Docs, 66.7% Blueprints (door hops) & 50.0% Circuits."),
-            ("Gemini 3.5 Flash (21/22 Att. = 95.5%)", "70.0% strict (8 free-tier 429 caps): aced medium DAGs, yet ALL 3 real VLMs failed 5-pin crossing schematic s294_cf (D/C/B vs E)!"),
+            ("Gemini 3.5 Flash (30/30, 0 Errors)", "96.7% overall (93.3% CF, 100% Blueprints & Docs): yet ALL 3 real VLMs STILL failed 5-pin crossing schematic s294_cf (D/C/B vs E)!"),
         ],
         font_pt=9.4,
     )
@@ -279,7 +279,7 @@ def build_submission_deck(out_path: Path = OUT_PPTX) -> Path:
         s9, 0.45, 1.15, 9.1, 1.40,
         [
             ("Zero-Cost Generation & Audits ($0)", "150 tasks generated in 9.16s (16.4 tasks/s, 0 collisions) + local Ollama Mistral-7B & Qwen2.5-VL 3B ($0 API cost)."),
-            ("Free-Tier Prototyping + Scaling", "Completed Gemini 3.5 Flash-Lite (83.3%) & Qwen2.5-VL 3B (56.7%); resumable cache scales cleanly with finalist credits."),
+            ("Free-Tier Prototyping + Scaling", "Completed 0-error 30/30 runs on Qwen2.5-VL 3B (56.7%), Flash-Lite (83.3%) & Flash (96.7%); cache scales cleanly at large N."),
             ("Perturbation Robustness Sweep", "Flash-Lite holds 70.0% on Scan Tilt (+/-2 deg, Q76) and drops to 60.0% on Low-Contrast Noisy JPEG (Q38) on DAG edges."),
         ],
         font_pt=9.6,
@@ -297,7 +297,7 @@ def build_submission_deck(out_path: Path = OUT_PPTX) -> Path:
             ("Runnable Code, Docker & Passing CI", "Public repo (`github.com/anishkarak4-ux/NitroKnight`) with `Dockerfile` + GitHub Actions CI (`verify` + `docker` build/run jobs)."),
             ("Sample Outputs (`samples/demo_suite`)", "30 validated tasks across 5 families x 3 tiers + `benchmark_report.{md,json,html}`, `scale_report.json` (150 tasks) & `robustness_report.json`."),
             ("Validation & Mutation Evidence", "Full pytest suite passes; 30/30 + 150/150 scale tasks pass 5-gate validation; 9/9 mutants killed (`mutation_report.json`)."),
-            ("7-Model Empirical Insights", "Mistral Blind (0.0%) < Qwen2.5-VL 3B (56.7%) < Flash-Lite (83.3%) < Flash (95.5% attempted) < Oracle (100%) + Wilson 95% CI."),
+            ("7-Model Zero-Error Findings", "Mistral Blind (0.0%) < Qwen2.5-VL 3B (56.7%) < Flash-Lite (83.3%) < Flash (96.7%) < Oracle (100%), 0 API errors + Wilson 95% CI."),
             ("Technical Explanation & Live Studio", "`docs/ARCHITECTURE.md`, `docs/VALIDATION_EVIDENCE.md`, `docs/DEMO_SCRIPT.md`, & FastAPI Studio Live Probe."),
         ],
         font_pt=10.2,

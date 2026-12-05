@@ -13,7 +13,7 @@
 | `blind_llm_mistral_latest` | 0.0% | 0.0% (0/30) | [0.0%, 11.3%] | 0.0% | 100.0% | 0 |
 | `qwen2.5vl:3b` | 56.7% | 56.7% (17/30) | [39.2%, 72.6%] | 46.7% | 0.0% | 0 |
 | `gemini-3.5-flash-lite` | 83.3% | 83.3% (25/30) | [66.4%, 92.7%] | 73.3% | 0.0% | 0 |
-| `gemini-3.5-flash` | 70.0% | 95.5% (21/22) | [78.2%, 99.2%] | 66.7% | 0.0% | 8 |
+| `gemini-3.5-flash` | 96.7% | 96.7% (29/30) | [83.3%, 99.4%] | 93.3% | 0.0% | 0 |
 | `oracle_spec_verifier` | 100.0% | 100.0% (30/30) | [88.6%, 100.0%] | 100.0% | 0.0% | 0 |
 
 ## 2. Breakdown by Visual Family
@@ -25,7 +25,7 @@
 | `blind_llm_mistral_latest` | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | `qwen2.5vl:3b` | 33.3% | 100.0% | 33.3% | 50.0% | 66.7% |
 | `gemini-3.5-flash-lite` | 66.7% | 100.0% | 50.0% | 100.0% | 100.0% |
-| `gemini-3.5-flash` | 0.0% | 100.0% | 83.3% | 100.0% | 66.7% |
+| `gemini-3.5-flash` | 100.0% | 100.0% | 83.3% | 100.0% | 100.0% |
 | `oracle_spec_verifier` | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 
 ## 3. Breakdown by Difficulty
@@ -37,17 +37,17 @@
 | `blind_llm_mistral_latest` | 0.0% | 0.0% | 0.0% |
 | `qwen2.5vl:3b` | 90.0% | 20.0% | 60.0% |
 | `gemini-3.5-flash-lite` | 90.0% | 70.0% | 90.0% |
-| `gemini-3.5-flash` | 80.0% | 80.0% | 50.0% |
+| `gemini-3.5-flash` | 100.0% | 100.0% | 90.0% |
 | `oracle_spec_verifier` | 100.0% | 100.0% | 100.0% |
 
 ## 4. Failure Taxonomy Counts
 
-| Model | abstention_hallucination | api_quota_error | blueprint_gauge_spatial | circuit_dag_reasoning | correct | numeric_mismatch | parse_failure | wrong_entity |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `blind_text_prior` | 1 | 0 | 6 | 4 | 3 | 7 | 0 | 9 |
-| `pixel_cv_heuristic` | 1 | 0 | 6 | 5 | 2 | 7 | 0 | 9 |
-| `blind_llm_mistral_latest` | 1 | 0 | 6 | 6 | 0 | 0 | 8 | 9 |
-| `qwen2.5vl:3b` | 0 | 0 | 4 | 4 | 17 | 2 | 0 | 3 |
-| `gemini-3.5-flash-lite` | 0 | 0 | 2 | 3 | 25 | 0 | 0 | 0 |
-| `gemini-3.5-flash` | 0 | 8 | 0 | 1 | 21 | 0 | 0 | 0 |
-| `oracle_spec_verifier` | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Model | abstention_hallucination | blueprint_gauge_spatial | circuit_dag_reasoning | correct | numeric_mismatch | parse_failure | wrong_entity |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `blind_text_prior` | 1 | 6 | 4 | 3 | 7 | 0 | 9 |
+| `pixel_cv_heuristic` | 1 | 6 | 5 | 2 | 7 | 0 | 9 |
+| `blind_llm_mistral_latest` | 1 | 6 | 6 | 0 | 0 | 8 | 9 |
+| `qwen2.5vl:3b` | 0 | 4 | 4 | 17 | 2 | 0 | 3 |
+| `gemini-3.5-flash-lite` | 0 | 2 | 3 | 25 | 0 | 0 | 0 |
+| `gemini-3.5-flash` | 0 | 0 | 1 | 29 | 0 | 0 | 0 |
+| `oracle_spec_verifier` | 0 | 0 | 0 | 30 | 0 | 0 | 0 |

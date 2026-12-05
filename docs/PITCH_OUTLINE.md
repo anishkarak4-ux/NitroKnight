@@ -52,7 +52,7 @@ Make a copy of the Google Slides template, replace the placeholder text with eac
   - `blind_text_prior` / `pixel_cv_heuristic` / `blind_llm_mistral_latest`: **10.0%** / **6.7%** / **0.0%** overall (**0.0%** counterfactual consistency) — proves zero text-only cheating across both heuristic priors and a local 7B LLM.
   - `qwen2.5vl:3b` (Open-Weights Local 3B VLM via Ollama, `0` errors): **56.7%** overall (**17/30**, **46.7%** CF consistency, Wilson 95% CI `[39.2%, 72.6%]`, **0.0%** hallucination rate) — aces Charts (`100%`) & Redacted Abstention, struggles on Spatial (`50%`), Circuits (`33.3%`) & Blueprints/Gauges (`33.3%`).
   - `gemini-3.5-flash-lite` (`30/30`, **0 API errors**): **83.3%** overall (**25/30**, **73.3%** CF consistency, Wilson 95% CI `[66.4%, 92.7%]`, **0.0%** hallucination rate), acing Charts, Spatial & Docs (`100%`), while struggling on Blueprint doorway hops (`66.7%`) & Circuits (`50.0%`). Under perturbations (`N=10`): Clean **70.0%** -> Scan Tilt **70.0%** -> Low-Contrast Noisy JPEG **60.0%**.
-  - `gemini-3.5-flash`: **70.0%** strict / **95.5% attempted (`21/22`)** (Wilson 95% CI `[78.2%, 99.2%]`, **66.7%** CF consistency; #23–30 hit free-tier `429` daily cap) — solved Flash-Lite's medium Circuits/DAGs, yet ALL 3 real VLMs failed 5-pin crossing schematic `logic_circuits_hard_s294_cf` (predicting `D`/`C`/`B` vs `E`).
+  - `gemini-3.5-flash` (`30/30`, **0 API errors**): **96.7%** overall (**29/30**, **93.3%** CF consistency, Wilson 95% CI `[83.3%, 99.4%]`, **0.0%** hallucination rate) — achieved **100%** on Charts, Spatial, Docs & Blueprints, yet ALL 3 real VLMs failed 5-pin crossing schematic `logic_circuits_hard_s294_cf` (predicting `D`/`C`/`B` vs `E`).
 
 ---
 
@@ -89,7 +89,7 @@ Make a copy of the Google Slides template, replace the placeholder text with eac
 ## Slide 10 — Hackathon Deliverables Checklist
 - **Runnable Source Code, Docker & Green CI:** `https://github.com/anishkarak4-ux/NitroKnight` (includes `Dockerfile`, `.github/workflows/ci.yml`, `pyproject.toml`, `README.md`).
 - **Sample Outputs:** Committed under `samples/demo_suite/` (30 validated PNG tasks, JSONL specs, `benchmark_report.{md,json,html}`, `scale_report.json` [150 tasks], `robustness_report.json`, `predictions_cache.jsonl`).
-- **Validation Evidence:** `pytest` suite (`25/25` pass), `vtf validate` (`30/30`), `vtf stress-test` (`150/150` pass, `0` hash collisions), `samples/demo_suite/mutation_report.json` (`9/9` killed), and 7-model capability ladder (`0.0%` blind -> `56.7%` Qwen2.5-VL 3B -> `83.3%` Flash-Lite -> `95.5%` attempted Flash -> `100%` Oracle).
+- **Validation Evidence:** `pytest` suite (`25/25` pass), `vtf validate` (`30/30`), `vtf stress-test` (`150/150` pass, `0` hash collisions), `samples/demo_suite/mutation_report.json` (`9/9` killed), and 0-error 7-model capability ladder (`0.0%` blind -> `56.7%` Qwen2.5-VL 3B -> `83.3%` Flash-Lite -> `96.7%` Flash -> `100%` Oracle).
 - **Technical Explanation & Live Demo:** `docs/ARCHITECTURE.md` + 3–4 minute walkthrough video (`docs/DEMO_SCRIPT.md`).
 
 ---
