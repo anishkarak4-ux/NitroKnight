@@ -458,17 +458,26 @@ def render_slide_pngs(out_dir: Path) -> list[Path]:
     return paths
 
 
-def _export_pdf_from_slide_images(slide_pngs: list[Path], out_pdf: Path) -> Path:
-    """Bundle rendered 16:9 slide PNGs into a crisp standalone submission PDF."""
-    pdf = pymupdf.open()
-    for p in slide_pngs:
-        with Image.open(p) as im:
-            pw, ph = im.size
-        page = pdf.new_page(width=720, height=int(720 * ph / pw))
-        page.insert_image(page.rect, filename=str(p))
+def _export_pdf_from_slide_images(
+    slide_pngs: list[Path],
+    out_pdf: Path,
+    max_bytes: int = 4_500_000,
+) -> Path:
+    """Bundle rendered 16:9 slide images into a crisp submission PDF under Hack2Skill's 5 MB cap."""
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
-    pdf.save(str(out_pdf), deflate=True)
-    pdf.close()
+    for quality in (90, 84, 78):
+        pdf = pymupdf.open()
+        for p in slide_pngs:
+            with Image.open(p) as im:
+                pw, ph = im.size
+                buf = io.BytesIO()
+                im.convert("RGB").save(buf, format="JPEG", quality=quality, optimize=True, subsampling=0)
+            page = pdf.new_page(width=720, height=int(720 * ph / pw))
+            page.insert_image(page.rect, stream=buf.getvalue())
+        pdf.save(str(out_pdf), deflate=True, garbage=4)
+        pdf.close()
+        if out_pdf.stat().st_size <= max_bytes:
+            break
     return out_pdf
 
 
