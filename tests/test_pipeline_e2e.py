@@ -62,7 +62,14 @@ def test_e2e_factory_benchmark_and_api(tmp_path: Path, monkeypatch) -> None:
     r_live = client.get("/health")
     assert r_live.status_code == 200
     assert r_live.json()["tasks"] == 30
+    r_gen = client.post(
+        "/api/generate-one",
+        json={"family": "charts", "difficulty": "medium", "seed": 888, "with_counterfactual": True},
+    )
+    assert r_gen.status_code == 200
+    assert len(client.get("/api/tasks").json()["tasks"]) == 32
     r_reset = client.post("/api/reset")
     assert r_reset.status_code == 200
     assert r_reset.json()["reset"] is True
     assert r_reset.json()["tasks"] == 30
+    assert len(client.get("/api/tasks").json()["tasks"]) == 30

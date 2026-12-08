@@ -35,8 +35,8 @@ def _seed_from_showcase(target: Path, *, force: bool = False, allow_default: boo
     src = _showcase_source_dir(allow_default=allow_default)
     if src is None or src.resolve() == target.resolve():
         return False
-    manifest = target / "manifest.json"
-    if manifest.exists() and not force:
+    tasks_file = target / "tasks.jsonl"
+    if tasks_file.exists() and not force:
         return False
     shutil.copytree(src, target, dirs_exist_ok=True)
     return True
