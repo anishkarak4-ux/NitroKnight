@@ -34,4 +34,4 @@ jobs:
       - name: Build and verify Dockerfile submission container
         run: |
           docker build -t visual-task-factory .
-          docker run --rm visual-task-factory
+          docker run --rm -e VTF_DATASET_DIR=/app/samples/demo_suite visual-task-factory sh -c "pytest -v && vtf validate --dataset samples/demo_suite && vtf mutate"

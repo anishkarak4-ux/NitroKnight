@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -19,10 +20,33 @@ from vtf.schema import Difficulty, FamilyName
 from vtf.validator import validate_task
 
 
+def _showcase_source_dir(allow_default: bool = False) -> Path | None:
+    raw = os.getenv("VTF_SHOWCASE_DIR", "").strip()
+    if raw:
+        cand = Path(raw)
+        return cand if cand.exists() else None
+    if allow_default:
+        fallback = Path("samples/demo_suite")
+        return fallback if fallback.exists() else None
+    return None
+
+
+def _seed_from_showcase(target: Path, *, force: bool = False, allow_default: bool = False) -> bool:
+    src = _showcase_source_dir(allow_default=allow_default)
+    if src is None or src.resolve() == target.resolve():
+        return False
+    manifest = target / "manifest.json"
+    if manifest.exists() and not force:
+        return False
+    shutil.copytree(src, target, dirs_exist_ok=True)
+    return True
+
+
 def _dataset_dir() -> Path:
     raw = os.getenv("VTF_DATASET_DIR", "outputs/demo_suite")
     path = Path(raw)
     path.mkdir(parents=True, exist_ok=True)
+    _seed_from_showcase(path, force=False, allow_default=False)
     return path
 
 
@@ -49,6 +73,22 @@ class EvaluateOneRequest(BaseModel):
 @app.get("/", response_class=HTMLResponse)
 def index() -> str:
     return STUDIO_HTML
+
+
+@app.get("/health")
+def health() -> dict[str, Any]:
+    ds = _dataset_dir()
+    tasks = TaskFactory.load_tasks(ds)
+    return {"status": "ok", "tasks": len(tasks)}
+
+
+@app.post("/api/reset")
+def reset_showcase() -> dict[str, Any]:
+    ds = _dataset_dir()
+    reset_done = _seed_from_showcase(ds, force=True, allow_default=True)
+    tasks = TaskFactory.load_tasks(ds)
+    detail = "Restored pristine 30-task 7-model showcase suite." if reset_done else "Already serving direct showcase directory."
+    return {"reset": reset_done, "tasks": len(tasks), "detail": detail}
 
 
 @app.get("/report", response_class=HTMLResponse)
@@ -201,6 +241,7 @@ STUDIO_HTML = """<!doctype html>
     <span class="pill" id="statsPill">Loading dataset...</span>
     <a href="/report" target="_blank" style="text-decoration:none;"><button class="secondary" type="button">Full HTML Report ↗</button></a>
     <button class="secondary" onclick="runBaselineEval()">Run Offline Baselines</button>
+    <button class="secondary" onclick="resetShowcase()">Reset Showcase</button>
   </div>
 </header>
 <div class="container">
@@ -536,9 +577,16 @@ async function generateLive() {
 }
 
 async function runBaselineEval() {
-  if (!confirm('Re-run offline baselines only? This overwrites the current Benchmark Results table for this dataset.')) return;
+  if (!confirm('Re-run offline baselines only? This overwrites the current Benchmark Results table until you click Reset Showcase.')) return;
   await fetch('/api/evaluate', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({models: ['blind_prior','pixel_heuristic','oracle']}) });
   await loadTasks(STATE.selected?.task_id);
+}
+
+async function resetShowcase() {
+  const res = await fetch('/api/reset', { method: 'POST' });
+  const data = await res.json();
+  document.getElementById('liveProbeOut').textContent = data.detail || 'Showcase restored.';
+  await loadTasks();
 }
 
 loadTasks();

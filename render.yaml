@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: visual-task-factory
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: VTF_SHOWCASE_DIR
+        value: /app/samples/demo_suite
+      - key: VTF_DATASET_DIR
+        value: /tmp/vtf_live_suite
+      - key: GEMINI_API_KEY
+        sync: false

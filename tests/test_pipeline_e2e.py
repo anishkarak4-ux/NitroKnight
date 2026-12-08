@@ -50,3 +50,19 @@ def test_e2e_factory_benchmark_and_api(tmp_path: Path, monkeypatch) -> None:
     )
     assert r_probe.status_code == 200
     assert r_probe.json()["correct"] is True
+
+    r_health = client.get("/health")
+    assert r_health.status_code == 200
+    assert r_health.json()["status"] == "ok"
+    assert r_health.json()["tasks"] == 30
+
+    monkeypatch.setenv("VTF_SHOWCASE_DIR", str(tmp_path))
+    live_dir = tmp_path / "live_runtime"
+    monkeypatch.setenv("VTF_DATASET_DIR", str(live_dir))
+    r_live = client.get("/health")
+    assert r_live.status_code == 200
+    assert r_live.json()["tasks"] == 30
+    r_reset = client.post("/api/reset")
+    assert r_reset.status_code == 200
+    assert r_reset.json()["reset"] is True
+    assert r_reset.json()["tasks"] == 30
